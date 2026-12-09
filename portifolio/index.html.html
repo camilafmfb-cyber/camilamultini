@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camila Multini | Portfólio Acadêmico - IA & Ciência de Dados</title>
+    
+    <!-- Google Fonts: Inter, Plus Jakarta Sans e JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind (Preto, Cinza e Verde) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#09090b',
+                            obsidian: '#121215',
+                            charcoal: '#18181b',
+                            graphite: '#27272a',
+                            ash: '#71717a',
+                            emerald: '#10b981',
+                            emeraldLight: '#34d399',
+                            emeraldDark: '#059669',
+                            olive: '#65a30d',
+                            oliveLight: '#84cc16'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados para barra de rolagem e animações em Preto, Cinza e Verde */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #34d399;
+        }
+
+        /* Animação de revelação ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Padrão tecnológico sutil em verde esmeralda/oliva no fundo */
+        .network-bg {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(101, 163, 13, 0.10) 1.5px, transparent 1.5px);
+            background-size: 42px 42px;
+            background-position: 0 0, 21px 21px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 dark:bg-brand-black dark:text-zinc-100 transition-colors duration-300 antialiased selection:bg-brand-emerald selection:text-brand-black overflow-x-hidden">
+
+    <!-- ==================== NAVEGAÇÃO FIXA E RESPONSIVA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 dark:bg-brand-black/85 backdrop-blur-md border-b border-zinc-200 dark:border-brand-graphite">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Assinatura -->
+                <a href="#profile" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-emerald to-brand-olive flex items-center justify-center text-brand-black font-display font-extrabold text-lg shadow-lg shadow-brand-emerald/20 group-hover:scale-105 transition-transform">
+                        CM
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-white">
+                            Camila Multini
+                        </span>
+                        <span class="font-mono text-[11px] font-medium text-brand-emeraldDark dark:text-brand-emeraldLight tracking-wider uppercase">
+                            IA & Ciência de Dados
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#profile" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight hover:bg-emerald-500/10 transition-all">
+                        Início <span class="font-mono text-xs opacity-60 ml-0.5">(Profile)</span>
+                    </a>
+                    <a href="#about" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight hover:bg-emerald-500/10 transition-all">
+                        Sobre Mim <span class="font-mono text-xs opacity-60 ml-0.5">(About Me)</span>
+                    </a>
+                    <a href="#projects" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight hover:bg-emerald-500/10 transition-all">
+                        Projetos & Formação <span class="font-mono text-xs opacity-60 ml-0.5">(Projects)</span>
+                    </a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight hover:bg-emerald-500/10 transition-all">
+                        Contato <span class="font-mono text-xs opacity-60 ml-0.5">(Contact)</span>
+                    </a>
+                </nav>
+
+                <!-- Controles (Alternar Tema e Menu Mobile) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Alternar tema claro ou escuro" class="p-2.5 rounded-xl bg-zinc-100 dark:bg-brand-charcoal border border-zinc-300 dark:border-brand-graphite text-zinc-800 dark:text-brand-emeraldLight hover:border-brand-emerald transition-all shadow-sm">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Abrir menu de navegação" class="md:hidden p-2.5 rounded-xl bg-zinc-100 dark:bg-brand-charcoal border border-zinc-300 dark:border-brand-graphite text-zinc-800 dark:text-zinc-200 hover:border-brand-emerald transition-all">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-brand-charcoal border-b border-zinc-200 dark:border-brand-graphite px-4 pt-2 pb-5 space-y-1 shadow-2xl">
+            <a href="#profile" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight">
+                Início (Profile)
+            </a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight">
+                Sobre Mim (About Me)
+            </a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight">
+                Projetos & Formação (Projects)
+            </a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-brand-emeraldDark dark:hover:text-brand-emeraldLight">
+                Contato (Contact)
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. SEÇÃO HERO (PROFILE) ==================== -->
+        <section id="profile" class="relative min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-24 network-bg overflow-hidden">
+            <!-- Brilhos sutis em Verde Esmeralda e Verde Oliva -->
+            <div class="absolute top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-brand-emerald/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-12 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-brand-olive/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Coluna de Texto (7 colunas em desktop) -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-brand-emerald/30 text-brand-emeraldDark dark:text-brand-emeraldLight font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase">
+                            <span class="w-2 h-2 rounded-full bg-brand-emerald animate-ping"></span>
+                            PORTFÓLIO ACADÊMICO
+                        </div>
+
+                        <div class="space-y-3">
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-zinc-900 dark:text-white leading-tight">
+                                Camila <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald via-brand-emeraldLight to-brand-oliveLight">Multini</span>
+                            </h1>
+                            <h2 class="font-display font-semibold text-xl sm:text-2xl text-zinc-700 dark:text-zinc-300">
+                                Estudante de <span class="text-brand-emeraldDark dark:text-brand-emeraldLight">Inteligência Artificial</span> e <span class="text-brand-olive dark:text-brand-oliveLight">Ciência de Dados</span>
+                            </h2>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Interessada em tecnologia, inovação e análise de dados, buscando desenvolver conhecimentos e habilidades para transformar ideias em soluções.
+                        </p>
+
+                        <!-- Botões de Ação (CTA) -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-emerald to-brand-emeraldDark hover:from-brand-emeraldLight hover:to-brand-emerald text-brand-black font-bold text-sm sm:text-base shadow-lg shadow-brand-emerald/25 hover:shadow-brand-emerald/40 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                                <span>Ver Projetos & Formação</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-brand-charcoal hover:bg-zinc-100 dark:hover:bg-brand-graphite text-zinc-900 dark:text-white font-semibold text-sm sm:text-base border border-zinc-300 dark:border-brand-graphite hover:border-brand-emerald transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-regular fa-paper-plane text-brand-emeraldDark dark:text-brand-emeraldLight"></i>
+                                <span>Entrar em Contato</span>
+                            </a>
+                        </div>
+
+                        <!-- Mini indicadores acadêmicos -->
+                        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-brand-emerald"></i>
+                                <span>2º Período • IA & Ciência de Dados</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-certificate text-brand-olive dark:text-brand-oliveLight"></i>
+                                <span>106h Certificadas Cisco Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna da Imagem / Avatar Principal (5 colunas em desktop) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm sm:max-w-md animate-float">
+                            <!-- Moldura luminosa verde esmeralda e oliva -->
+                            <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-tr from-brand-emerald via-brand-olive to-brand-emeraldLight opacity-25 blur-xl"></div>
+                            
+                            <!-- Card Principal da Foto -->
+                            <div class="relative rounded-3xl bg-gradient-to-b from-zinc-200 to-zinc-300 dark:from-brand-charcoal dark:to-brand-obsidian p-4 sm:p-5 border border-zinc-300 dark:border-brand-graphite shadow-2xl">
+                                
+                                <!-- Container da Imagem com src='Profile (1).png' e fallback vetorial fiel -->
+                                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-zinc-100 via-zinc-200 to-zinc-300 dark:from-[#1f2026] dark:via-[#16171c] dark:to-[#0d0e11] border border-zinc-300/60 dark:border-brand-graphite/80 flex items-end justify-center group">
+                                    
+                                    <!-- Imagem principal referenciando diretamente Profile (1).png -->
+                                    <img 
+                                        id="profile-photo" 
+                                        src="Profile (1).png" 
+                                        alt="Camila Multini - Estudante de Inteligência Artificial e Ciência de Dados" 
+                                        class="w-full h-full object-contain object-bottom drop-shadow-xl"
+                                        onerror="this.classList.add('hidden'); document.getElementById('svg-avatar-fallback').classList.remove('hidden');"
+                                    >
+
+                                    <!-- Fallback SVG vetorial detalhado replicando exatamente Profile (1).png -->
+                                    <div id="svg-avatar-fallback" class="hidden w-full h-full flex items-end justify-center pt-3">
+                                        <svg viewBox="0 0 400 480" class="w-full h-full max-h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <radialGradient id="studioGlow" cx="50%" cy="40%" r="60%">
+                                                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+                                                    <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+                                                </radialGradient>
+                                                <linearGradient id="oliveBlazer" x1="0" y1="0" x2="1" y2="1">
+                                                    <stop offset="0%" stop-color="#6b8043"/>
+                                                    <stop offset="50%" stop-color="#5a6d37"/>
+                                                    <stop offset="100%" stop-color="#435228"/>
+                                                </linearGradient>
+                                                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="#4e2d18"/>
+                                                    <stop offset="55%" stop-color="#381e0e"/>
+                                                    <stop offset="100%" stop-color="#241207"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <rect width="400" height="480" fill="url(#studioGlow)"/>
+                                            
+                                            <!-- Volume traseiro dos cabelos longos cacheados castanhos -->
+                                            <path d="M108,132 C72,175 60,260 68,350 C72,395 92,430 112,455 L288,455 C308,430 328,395 332,350 C340,260 328,175 292,132 C265,82 135,82 108,132 Z" fill="url(#hairGrad)"/>
+                                            <!-- Cachos e ondas definidas nas laterais -->
+                                            <g fill="#351c0d">
+                                                <circle cx="94" cy="185" r="22"/><circle cx="82" cy="230" r="25"/><circle cx="78" cy="280" r="26"/><circle cx="84" cy="335" r="25"/><circle cx="94" cy="390" r="24"/>
+                                                <circle cx="306" cy="185" r="22"/><circle cx="318" cy="230" r="25"/><circle cx="322" cy="280" r="26"/><circle cx="316" cy="335" r="25"/><circle cx="306" cy="390" r="24"/>
+                                            </g>
+                                            <g fill="#4a2a16" opacity="0.75">
+                                                <circle cx="98" cy="208" r="16"/><circle cx="88" cy="258" r="18"/><circle cx="90" cy="312" r="17"/>
+                                                <circle cx="302" cy="208" r="16"/><circle cx="312" cy="258" r="18"/><circle cx="310" cy="312" r="17"/>
+                                            </g>
+
+                                            <!-- Pescoço e sombra suave -->
+                                            <path d="M172,275 L172,348 L228,348 L228,275 Z" fill="#e9b597"/>
+                                            <path d="M172,275 Q200,296 228,275 L228,298 Q200,312 172,298 Z" fill="#d39676"/>
+
+                                            <!-- Blusa branca interna com decote em V -->
+                                            <path d="M132,340 L268,340 L290,480 L110,480 Z" fill="#f8fafc"/>
+                                            <path d="M170,338 L200,412 L230,338" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+
+                                            <!-- Blazer Verde-Oliva -->
+                                            <path d="M58,390 C70,350 112,338 148,334 L196,480 L48,480 Z" fill="url(#oliveBlazer)"/>
+                                            <path d="M342,390 C330,350 288,338 252,334 L204,480 L352,480 Z" fill="url(#oliveBlazer)"/>
+                                            <!-- Lapelas estruturadas do blazer verde-oliva -->
+                                            <path d="M148,334 L184,422 L154,432 L130,348 Z" fill="#4f6030" stroke="#3d4b24" stroke-width="1"/>
+                                            <path d="M252,334 L216,422 L246,432 L270,348 Z" fill="#4f6030" stroke="#3d4b24" stroke-width="1"/>
+
+                                            <!-- Rosto -->
+                                            <path d="M138,164 C138,112 262,112 262,164 C262,235 236,282 200,282 C164,282 138,235 138,164 Z" fill="#f4c4a8"/>
+                                            
+                                            <!-- Sardas suaves nas bochechas e nariz -->
+                                            <g fill="#c28261" opacity="0.6">
+                                                <circle cx="163" cy="210" r="1.5"/><circle cx="171" cy="215" r="1.4"/><circle cx="158" cy="217" r="1.2"/><circle cx="167" cy="221" r="1.2"/>
+                                                <circle cx="237" cy="210" r="1.5"/><circle cx="229" cy="215" r="1.4"/><circle cx="242" cy="217" r="1.2"/><circle cx="233" cy="221" r="1.2"/>
+                                                <circle cx="196" cy="206" r="1.1"/><circle cx="204" cy="207" r="1.1"/>
+                                            </g>
+
+                                            <!-- Sobrancelhas expressivas -->
+                                            <path d="M153,173 Q172,163 189,172" fill="none" stroke="#331b0d" stroke-width="4.8" stroke-linecap="round"/>
+                                            <path d="M211,172 Q228,163 247,173" fill="none" stroke="#331b0d" stroke-width="4.8" stroke-linecap="round"/>
+
+                                            <!-- Olhos esverdeados/avelã -->
+                                            <ellipse cx="172" cy="190" rx="11.5" ry="7.2" fill="#ffffff"/>
+                                            <circle cx="172" cy="190" r="5.6" fill="#5e6e3b"/>
+                                            <circle cx="172" cy="190" r="2.6" fill="#18181b"/>
+                                            <circle cx="174" cy="188" r="1.6" fill="#ffffff"/>
+
+                                            <ellipse cx="228" cy="190" rx="11.5" ry="7.2" fill="#ffffff"/>
+                                            <circle cx="228" cy="190" r="5.6" fill="#5e6e3b"/>
+                                            <circle cx="228" cy="190" r="2.6" fill="#18181b"/>
+                                            <circle cx="230" cy="188" r="1.6" fill="#ffffff"/>
+
+                                            <!-- Óculos de armação fina metálica -->
+                                            <g stroke="#d4c5b0" stroke-width="2.4" fill="rgba(255,255,255,0.06)">
+                                                <rect x="147" y="175" width="48" height="33" rx="10"/>
+                                                <rect x="205" y="175" width="48" height="33" rx="10"/>
+                                                <path d="M195,189 Q200,185 205,189" fill="none" stroke-width="2.2"/>
+                                                <line x1="147" y1="186" x2="136" y2="183" stroke-width="2.2"/>
+                                                <line x1="253" y1="186" x2="264" y2="183" stroke-width="2.2"/>
+                                            </g>
+
+                                            <!-- Nariz e Sorriso -->
+                                            <path d="M196,195 L193,214 Q200,218 207,214" fill="none" stroke="#cf9374" stroke-width="2.2" stroke-linecap="round"/>
+                                            <path d="M174,232 Q200,256 226,232 Q200,238 174,232 Z" fill="#ffffff"/>
+                                            <path d="M172,232 Q200,224 228,232 Q200,264 172,232 Z" fill="none" stroke="#d97a74" stroke-width="3.2" stroke-linejoin="round"/>
+                                            <path d="M175,242 Q200,263 225,242 Q200,253 175,242 Z" fill="#e0827c"/>
+
+                                            <!-- Mechas frontais emoldurando o rosto -->
+                                            <path d="M150,126 C118,162 106,245 122,340 C130,375 142,400 135,432" fill="none" stroke="#361c0d" stroke-width="18" stroke-linecap="round"/>
+                                            <path d="M250,126 C282,162 294,245 278,340 C270,375 258,400 265,432" fill="none" stroke="#361c0d" stroke-width="18" stroke-linecap="round"/>
+                                            <path d="M156,122 C132,168 122,252 135,345" fill="none" stroke="#54311b" stroke-width="8" stroke-linecap="round"/>
+                                            <path d="M244,122 C268,168 278,252 265,345" fill="none" stroke="#54311b" stroke-width="8" stroke-linecap="round"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Botão discreto no hover para carregar a foto local -->
+                                    <label for="upload-avatar" title="Selecionar arquivo Profile (1).png" class="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-brand-black/80 hover:bg-brand-emerald text-white hover:text-brand-black border border-brand-graphite hover:border-brand-emerald text-xs font-mono font-medium backdrop-blur-md cursor-pointer opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1.5 shadow-lg">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span>Trocar Foto</span>
+                                    </label>
+                                    <input id="upload-avatar" type="file" accept="image/*" class="hidden">
+                                </div>
+
+                                <!-- Rodapé interno do Card de Perfil -->
+                                <div class="mt-4 flex items-center justify-between px-1">
+                                    <div>
+                                        <p class="font-display font-bold text-sm text-zinc-900 dark:text-white">Camila Multini</p>
+                                        <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Dados • Nuvem • Cibersegurança</p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs font-semibold bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight border border-brand-olive/30">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                                        Disponível
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. SEÇÃO SOBRE MIM (ABOUT ME) ==================== -->
+        <section id="about" class="py-20 sm:py-28 bg-white dark:bg-brand-obsidian border-y border-zinc-200 dark:border-brand-graphite relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Coluna Esquerda: Título e Texto Integral -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase text-brand-emeraldDark dark:text-brand-emeraldLight">
+                            <span class="w-6 h-0.5 bg-brand-emerald"></span>
+                            About Me • Trajetória
+                        </div>
+                        
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-zinc-900 dark:text-white">
+                            Olá, sou Camila!
+                        </h2>
+
+                        <div class="space-y-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                            <p>
+                                Sou estudante do <strong class="font-semibold text-zinc-900 dark:text-white">2º período de Inteligência Artificial e Ciência de Dados</strong>, interessada em tecnologia, inovação e suas diversas possibilidades de aplicação.
+                            </p>
+                            <p>
+                                Minha trajetória profissional inclui experiências nas áreas de <strong class="font-semibold text-brand-olive dark:text-brand-oliveLight">marketing, gestão comercial e atendimento ao cliente</strong>, que contribuíram para desenvolver minhas habilidades de comunicação, organização e análise de informações.
+                            </p>
+                            <p>
+                                Atualmente, estou ampliando meus conhecimentos em <strong class="font-semibold text-brand-emeraldDark dark:text-brand-emeraldLight">programação, banco de dados, computação em nuvem, redes de computadores e cibersegurança</strong>.
+                            </p>
+                            <p>
+                                Estou em constante aprendizado, explorando diferentes áreas da tecnologia e buscando oportunidades para crescer pessoal e profissionalmente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Cards de Competências e Áreas de Estudo -->
+                    <div class="lg:col-span-5 space-y-6">
+                        
+                        <!-- Card 1: Competências Transversais -->
+                        <div class="p-6 sm:p-7 rounded-3xl bg-zinc-50 dark:bg-brand-charcoal border border-zinc-200 dark:border-brand-graphite shadow-sm">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center">
+                                    <i class="fa-solid fa-people-arrows text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Competências Transversais</h3>
+                                    <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Bagagem Comercial & Marketing</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-brand-obsidian text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-brand-graphite flex items-center gap-2">
+                                    <i class="fa-solid fa-comments text-brand-olive"></i> Comunicação
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-brand-obsidian text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-brand-graphite flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-brand-olive"></i> Organização
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-brand-obsidian text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-brand-graphite flex items-center gap-2">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-brand-olive"></i> Análise de Informações
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-brand-obsidian text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-brand-graphite flex items-center gap-2">
+                                    <i class="fa-solid fa-handshake text-brand-olive"></i> Gestão Comercial
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-brand-obsidian text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-brand-graphite flex items-center gap-2">
+                                    <i class="fa-solid fa-bullhorn text-brand-olive"></i> Marketing & Atendimento
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Áreas de Estudo Atuais -->
+                        <div class="p-6 sm:p-7 rounded-3xl bg-zinc-50 dark:bg-brand-charcoal border border-zinc-200 dark:border-brand-graphite shadow-sm">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center">
+                                    <i class="fa-solid fa-microchip text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Áreas de Estudo Atuais</h3>
+                                    <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Foco Técnico & Acadêmico</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight border border-brand-emerald/25">
+                                    <i class="fa-solid fa-code mr-1.5"></i> Programação
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight border border-brand-emerald/25">
+                                    <i class="fa-solid fa-database mr-1.5"></i> Banco de Dados
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight border border-brand-emerald/25">
+                                    <i class="fa-solid fa-cloud mr-1.5"></i> Computação em Nuvem
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight border border-brand-emerald/25">
+                                    <i class="fa-solid fa-network-wired mr-1.5"></i> Redes de Computadores
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight border border-brand-emerald/25">
+                                    <i class="fa-solid fa-shield-halved mr-1.5"></i> Cibersegurança
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SEÇÃO PROJETOS ACADÊMICOS & FORMAÇÃO (PROJECTS) ==================== -->
+        <section id="projects" class="py-20 sm:py-28 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Subseção 3A: Projetos Acadêmicos -->
+                <div class="reveal max-w-3xl mb-14">
+                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-brand-emeraldDark dark:text-brand-emeraldLight">
+                        Projects • Prática na Graduação
+                    </span>
+                    <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-zinc-900 dark:text-white">
+                        Projetos Acadêmicos
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Durante minha graduação, venho desenvolvendo atividades práticas e trabalhos que contribuem para minha formação na área de tecnologia.
+                    </p>
+                </div>
+
+                <!-- Grid dos 3 Cards Numerados -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-24">
+                    
+                    <!-- Projeto 01 -->
+                    <article class="reveal group relative rounded-3xl bg-white dark:bg-brand-charcoal p-7 sm:p-8 border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald dark:hover:border-brand-emerald transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-brand-emerald/10 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-brand-emerald to-brand-emeraldLight">
+                                    01.
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-brand-emeraldDark dark:group-hover:text-brand-emeraldLight transition-colors">
+                                Banco de Dados
+                            </h3>
+                            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                Modelagem de dados, criação de diagramas MER e estudo de relacionamentos entre entidades.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-brand-graphite flex flex-wrap gap-2">
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Modelagem</span>
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Diagrama MER</span>
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Entidades</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 02 -->
+                    <article class="reveal group relative rounded-3xl bg-white dark:bg-brand-charcoal p-7 sm:p-8 border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive dark:hover:border-brand-oliveLight transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-brand-olive/10 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-brand-olive to-brand-oliveLight">
+                                    02.
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-terminal"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-brand-olive dark:group-hover:text-brand-oliveLight transition-colors">
+                                Programação em C
+                            </h3>
+                            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                Desenvolvimento de exercícios envolvendo lógica de programação, funções e resolução de problemas.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-brand-graphite flex flex-wrap gap-2">
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Linguagem C</span>
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Lógica</span>
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Funções</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 03 -->
+                    <article class="reveal group relative rounded-3xl bg-white dark:bg-brand-charcoal p-7 sm:p-8 border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald dark:hover:border-brand-emerald transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-brand-emerald/10 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-brand-emerald to-brand-emeraldLight">
+                                    03.
+                                </span>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-cloud"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-brand-emeraldDark dark:group-hover:text-brand-emeraldLight transition-colors">
+                                Computação em Nuvem
+                            </h3>
+                            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                Estudos sobre conceitos, aplicações e importância da computação em nuvem.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-brand-graphite flex flex-wrap gap-2">
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Cloud Computing</span>
+                            <span class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-brand-obsidian text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-brand-graphite">Infraestrutura</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Subseção 3B: Formação Complementar -->
+                <div class="reveal rounded-3xl bg-white dark:bg-brand-charcoal p-6 sm:p-10 border border-zinc-200 dark:border-brand-graphite shadow-lg">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-brand-graphite">
+                        <div class="space-y-2 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-brand-olive dark:text-brand-oliveLight">
+                                <i class="fa-solid fa-award"></i>
+                                <span>Certificações & Capacitação</span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900 dark:text-white">
+                                Formação Complementar
+                            </h3>
+                            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300">
+                                Cursos realizados pela <strong class="text-zinc-900 dark:text-white">Cisco Networking Academy</strong>, em parceria com a <strong class="text-zinc-900 dark:text-white">Junior Achievement</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Badge Resumo Destacado -->
+                        <div class="shrink-0">
+                            <div class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-emerald/15 to-brand-olive/15 border border-brand-emerald/30">
+                                <div class="w-10 h-10 rounded-xl bg-brand-emerald text-brand-black flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-check-double"></i>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        6 cursos concluídos
+                                    </p>
+                                    <p class="font-mono text-xs sm:text-sm font-semibold text-brand-emeraldDark dark:text-brand-emeraldLight">
+                                        106 horas de formação
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid dos 6 Cursos com Barras de Progresso 100% Completas -->
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                        
+                        <!-- Curso 1 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-network-wired"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Conceitos Básicos de Redes
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight">
+                                        22h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-emerald to-brand-emeraldLight"></div>
+                            </div>
+                        </div>
+
+                        <!-- Curso 2 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-user-shield"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Introdução à Cibersegurança
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-olive dark:text-brand-oliveLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight">
+                                        6h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-olive to-brand-oliveLight"></div>
+                            </div>
+                        </div>
+
+                        <!-- Curso 3 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-server"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Dispositivos de Rede e Configuração Inicial
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight">
+                                        22h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-emerald to-brand-emeraldLight"></div>
+                            </div>
+                        </div>
+
+                        <!-- Curso 4 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Segurança de Endpoint
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-olive dark:text-brand-oliveLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight">
+                                        27h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-olive to-brand-oliveLight"></div>
+                            </div>
+                        </div>
+
+                        <!-- Curso 5 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Defesa de Rede
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight">
+                                        27h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-emerald to-brand-emeraldLight"></div>
+                            </div>
+                        </div>
+
+                        <!-- Curso 6 -->
+                        <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive/50 transition-all">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center text-sm shrink-0">
+                                        <i class="fa-solid fa-diagram-project"></i>
+                                    </span>
+                                    <h4 class="font-semibold text-sm sm:text-base text-zinc-900 dark:text-white">
+                                        Começando com o Cisco Packet Tracer
+                                    </h4>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono text-[11px] font-semibold text-brand-olive dark:text-brand-oliveLight flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> 100%
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight">
+                                        2h
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-brand-graphite overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-brand-olive to-brand-oliveLight"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. SEÇÃO CONTATO (CONTACT) ==================== -->
+        <section id="contact" class="py-20 sm:py-28 bg-white dark:bg-brand-obsidian border-t border-zinc-200 dark:border-brand-graphite relative overflow-hidden">
+            <!-- Ilustração SVG sutil de rede conectada em verde -->
+            <svg class="absolute right-0 bottom-0 w-96 h-96 text-brand-emerald/10 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="50" r="10" stroke="currentColor" stroke-width="2"/>
+                <circle cx="150" cy="40" r="14" stroke="currentColor" stroke-width="2"/>
+                <circle cx="110" cy="110" r="12" stroke="currentColor" stroke-width="2"/>
+                <circle cx="50" cy="160" r="12" stroke="currentColor" stroke-width="2"/>
+                <circle cx="165" cy="155" r="10" stroke="currentColor" stroke-width="2"/>
+                <line x1="49" y1="49" x2="136" y2="41" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="143" y1="52" x2="117" y2="99" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="45" y1="59" x2="101" y2="102" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="101" y1="119" x2="59" y2="152" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="120" y1="117" x2="157" y2="148" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="reveal text-center space-y-4 mb-12">
+                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-brand-emeraldDark dark:text-brand-emeraldLight">
+                        Contact • Networking
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-zinc-900 dark:text-white">
+                        Vamos nos conectar!
+                    </h2>
+                    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+                        Estou aberta a novas conexões, oportunidades de aprendizado e experiências profissionais que contribuam para meu desenvolvimento.
+                    </p>
+                </div>
+
+                <!-- Cards de Contato Clicáveis -->
+                <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Card LinkedIn -->
+                    <div class="group p-6 sm:p-7 rounded-3xl bg-zinc-50 dark:bg-brand-charcoal border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald transition-all shadow-sm hover:shadow-xl hover:shadow-brand-emerald/10 flex flex-col justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-brand-emeraldDark dark:text-brand-emeraldLight flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-zinc-400">LinkedIn</span>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white">
+                                    Camila Multini
+                                </h3>
+                                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                                    Perfil profissional e acadêmico
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.linkedin.com/search/results/all/?keywords=Camila%20Multini" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-brand-emerald hover:bg-brand-emeraldLight text-brand-black font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-md shadow-brand-emerald/20">
+                                <span>Conectar no LinkedIn</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="copyToClipboard('Camila Multini', this)" title="Copiar nome do LinkedIn" class="p-3 rounded-xl bg-white dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-emerald text-zinc-700 dark:text-zinc-200 transition-all">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card E-mail -->
+                    <div class="group p-6 sm:p-7 rounded-3xl bg-zinc-50 dark:bg-brand-charcoal border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive transition-all shadow-sm hover:shadow-xl hover:shadow-brand-olive/10 flex flex-col justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-olive/15 text-brand-olive dark:text-brand-oliveLight flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-zinc-400">E-mail</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-zinc-900 dark:text-white truncate">
+                                    camilafmfb@gmail.com
+                                </h3>
+                                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                                    Contato direto para oportunidades
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <a href="mailto:camilafmfb@gmail.com" class="py-3 px-4 rounded-xl bg-brand-olive hover:bg-brand-oliveLight hover:text-brand-black text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-md shadow-brand-olive/20">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Enviar E-mail</span>
+                            </a>
+                            <button id="copy-email-btn" onclick="copyEmailWithFeedback('camilafmfb@gmail.com')" class="flex-1 py-3 px-4 rounded-xl bg-white dark:bg-brand-obsidian border border-zinc-200 dark:border-brand-graphite hover:border-brand-olive text-zinc-700 dark:text-zinc-200 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i id="copy-email-icon" class="fa-regular fa-copy"></i>
+                                <span id="copy-email-text">Copiar E-mail</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. RODAPÉ LIMPO ==================== -->
+    <footer class="py-8 bg-zinc-100 dark:bg-brand-black border-t border-zinc-200 dark:border-brand-graphite">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-emerald"></span>
+                <p>
+                    © <span id="current-year"></span> <strong class="text-zinc-800 dark:text-zinc-200">Camila Multini</strong>. Portfólio Acadêmico.
+                </p>
+            </div>
+            <p class="font-mono text-xs sm:text-sm">
+                Inteligência Artificial & Ciência de Dados
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notificação Toast Flutuante (Substitui alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-5 py-3 rounded-2xl bg-brand-charcoal dark:bg-zinc-100 text-white dark:text-brand-black font-medium text-sm shadow-2xl flex items-center gap-2.5 border border-brand-emerald/40">
+            <i class="fa-solid fa-circle-check text-brand-emerald"></i>
+            <span id="toast-message">Copiado para a área de transferência!</span>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+    <script>
+        // Atualiza o ano automaticamente no rodapé
+        const currentYearEl = document.getElementById('current-year');
+        if (currentYearEl) {
+            currentYearEl.textContent = new Date().getFullYear();
+        }
+
+        // 1. Alternância de Tema Claro / Escuro (Padrão: Preto, Cinza e Verde)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            if (!themeIcon) return;
+            if (htmlEl.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-base';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-base text-brand-emeraldDark';
+            }
+        }
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                updateThemeIcon();
+            });
+        }
+
+        // 2. Menu Mobile Responsivo
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuIcon.className = isHidden ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+                });
+            });
+        }
+
+        // 3. Upload / Visualização dinâmica da foto de perfil
+        const uploadAvatarInput = document.getElementById('upload-avatar');
+        const profilePhotoImg = document.getElementById('profile-photo');
+        const svgAvatarFallback = document.getElementById('svg-avatar-fallback');
+
+        if (uploadAvatarInput && profilePhotoImg && svgAvatarFallback) {
+            uploadAvatarInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profilePhotoImg.src = e.target.result;
+                        profilePhotoImg.classList.remove('hidden');
+                        svgAvatarFallback.classList.add('hidden');
+                        showToast('Foto de perfil atualizada com sucesso!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // 4. Função de Copiar Texto com Fallback Seguro (execCommand) e Feedback Visual
+        function fallbackCopyText(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Erro ao copiar texto:', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            if (!toast || !toastMessage) return;
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function copyEmailWithFeedback(email) {
+            fallbackCopyText(email);
+            
+            const btn = document.getElementById('copy-email-btn');
+            const icon = document.getElementById('copy-email-icon');
+            const text = document.getElementById('copy-email-text');
+
+            if (btn && icon && text) {
+                text.textContent = 'Copiado!';
+                icon.className = 'fa-solid fa-check text-emerald-500';
+                btn.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+
+                setTimeout(() => {
+                    text.textContent = 'Copiar E-mail';
+                    icon.className = 'fa-regular fa-copy';
+                    btn.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+                }, 2500);
+            }
+
+            showToast('E-mail copiado: ' + email);
+        }
+
+        function copyToClipboard(text, buttonEl) {
+            fallbackCopyText(text);
+            if (buttonEl) {
+                const originalHTML = buttonEl.innerHTML;
+                buttonEl.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i>';
+                setTimeout(() => {
+                    buttonEl.innerHTML = originalHTML;
+                }, 2000);
+            }
+            showToast('Copiado: ' + text);
+        }
+
+        // 5. Animação suave de revelação ao rolar a página (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
